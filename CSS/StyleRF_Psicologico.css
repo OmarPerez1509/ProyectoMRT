@@ -1,0 +1,215 @@
+/* --- 1. CONFIGURACIÓN GENERAL (PALETA PREMIUM) --- */
+        :root {
+            --mind-bg: #1a0b2e; /* Morado muy oscuro */
+            --royal-purple: #2e0057;
+            --gold-healing: #d4af37; /* Dorado */
+            --soft-lavender: #e0b1cb;
+            --heart-pink: #be0f65;
+            
+            --gold-pink-gradient: linear-gradient(45deg, var(--gold-healing), var(--heart-pink));
+            --glass-card-bg: linear-gradient(135deg, rgba(46, 0, 87, 0.5), rgba(0, 0, 0, 0.8));
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--mind-bg);
+            color: white;
+            overflow-x: hidden;
+            margin: 0;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .brand-font { font-family: 'Cinzel', serif; font-weight: 700; }
+
+        /* --- 2. PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--mind-bg); z-index: 9999;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+            transition: opacity 1s ease-out;
+        }
+        .pulse-brain {
+            font-size: 5rem; 
+            background: var(--gold-pink-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: breathe 3s infinite ease-in-out;
+        }
+        @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); } }
+
+        /* --- 3. NAVBAR --- */
+        .navbar { padding: 1rem 0; transition: all 0.5s ease; position: fixed; width: 100%; z-index: 1000; }
+        .nav-capsule {
+            background: rgba(46, 0, 87, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px;
+            padding: 0.5rem 1.5rem; max-width: 1300px; width: 96%; margin: 0 auto;
+            transition: all 0.5s; display: flex; justify-content: space-between; align-items: center;
+        }
+        .navbar.scrolled .nav-capsule {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.3); padding: 0.4rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .navbar-brand span { font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; }
+        .text-brand-light { color: white; }
+        .nav-link {
+            color: white !important; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; 
+            letter-spacing: 0.5px; margin: 0 8px; position: relative; transition: 0.3s; white-space: nowrap;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 2px;
+            background: var(--gold-healing); transition: 0.4s ease; transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link.active { color: var(--gold-healing) !important; text-shadow: 0 0 10px var(--gold-healing); }
+
+        /* --- 4. HERO SECTION --- */
+        .psycho-hero {
+            position: relative; height: 75vh;
+            display: flex; align-items: center; justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed; background-position: center; background-size: cover;
+            overflow: hidden;
+        }
+        .hero-overlay-zen {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at center, rgba(16, 0, 43, 0.7) 0%, rgba(10, 0, 26, 0.9) 100%); z-index: 1;
+        }
+        .particles span {
+            position: absolute; bottom: -50px; background: rgba(255, 215, 0, 0.6); 
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); border-radius: 50%;
+            animation: rise 15s infinite ease-in; z-index: 1;
+        }
+        .particles span:nth-child(1) { left: 10%; width: 4px; height: 4px; animation-duration: 12s; }
+        .particles span:nth-child(2) { left: 30%; width: 6px; height: 6px; animation-duration: 18s; animation-delay: 2s; }
+        .particles span:nth-child(3) { left: 70%; width: 3px; height: 3px; animation-duration: 10s; animation-delay: 4s; }
+        .particles span:nth-child(4) { left: 85%; width: 5px; height: 5px; animation-duration: 15s; }
+        @keyframes rise { 0% { bottom: -50px; opacity: 0; } 50% { opacity: 0.8; } 100% { bottom: 100%; opacity: 0; } }
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; }
+        .zen-badge {
+            display: inline-block; padding: 10px 30px; border-radius: 50px;
+            background: rgba(46, 0, 87, 0.8); border: 1px solid var(--soft-lavender);
+            color: var(--soft-lavender); font-size: 0.8rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(224, 177, 203, 0.3); margin-bottom: 25px;
+        }
+        .hero-title {
+            font-size: clamp(2.8rem, 5vw, 5.5rem); color: #ffffff;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(224, 177, 203, 0.3);
+            margin-bottom: 20px;
+        }
+        .hero-lead {
+            color: #f0f0f0; font-weight: 400; font-size: 1.2rem; max-width: 750px; margin: 0 auto; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* --- 5. CARDS --- */
+        .mind-section { padding: 100px 0; position: relative; }
+        .serenity-card {
+            background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 45px 30px; height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.08); position: relative; overflow: hidden;
+            transition: all 0.5s;
+        }
+        .serenity-card::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold-pink-gradient); transform: scaleX(0); transition: 0.5s;
+        }
+        .serenity-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.08); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .serenity-card:hover::after { transform: scaleX(1); }
+        .sc-icon {
+            font-size: 2.5rem; margin-bottom: 25px; background: var(--gold-pink-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: 0.5s; display: inline-block;
+        }
+        .serenity-card:hover .sc-icon { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5)); }
+        .sc-title { color: white; font-family: 'Cinzel', serif; margin-bottom: 15px; font-size: 1.4rem; }
+        .sc-text { color: var(--soft-lavender); font-size: 0.95rem; line-height: 1.7; font-weight: 300; }
+
+        /* --- 6. SÍNTOMAS --- */
+        .symptoms-section { padding: 80px 0; background: linear-gradient(180deg, var(--mind-bg) 0%, #100020 100%); }
+        .symptom-item {
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 25px;
+            text-align: center; background: rgba(255,255,255,0.01); transition: 0.3s; height: 100%;
+        }
+        .symptom-item:hover { background: rgba(190, 15, 101, 0.1); border-color: var(--heart-pink); }
+        .symptom-icon { font-size: 2rem; color: var(--gold-healing); margin-bottom: 15px; }
+        .symptom-title { font-weight: 600; color: white; margin-bottom: 10px; font-size: 1.1rem; }
+
+        /* --- 7. PROCESO (5 ETAPAS) --- */
+        .journey-step { position: relative; padding-left: 55px; margin-bottom: 50px; }
+        .journey-step:last-child { margin-bottom: 0; }
+        .journey-step::before {
+            content: ''; position: absolute; left: 19px; top: 0; bottom: -50px; width: 2px;
+            background: linear-gradient(to bottom, var(--gold-healing), transparent); opacity: 0.5;
+        }
+        .journey-step:last-child::before { display: none; }
+        .step-icon {
+            position: absolute; left: 0; top: 0; width: 40px; height: 40px;
+            background: var(--mind-bg); border: 2px solid var(--gold-healing); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--gold-healing);
+            z-index: 2; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); transition: 0.3s;
+        }
+        .journey-step:hover .step-icon { background: var(--gold-healing); color: #000; transform: scale(1.1); }
+        .j-title { color: #ffffff; font-family: 'Cinzel', serif; font-size: 1.4rem; margin-bottom: 10px; letter-spacing: 0.5px; }
+        .j-desc { color: rgba(255,255,255,0.8); font-size: 1.05rem; font-weight: 300; line-height: 1.7; }
+
+        /* IMAGEN ÚNICA - STICKY */
+        .single-art-image {
+            position: relative; width: 100%; height: auto; min-height: 600px;
+            border-radius: 30px; overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            /* Opción sticky para desktop */
+            position: sticky; top: 120px;
+        }
+        .img-main {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.9) contrast(1.1); transition: 0.5s;
+        }
+        .single-art-image:hover .img-main { transform: scale(1.03); }
+
+        /* --- 8. FAQ --- */
+        .accordion-button {
+            background-color: rgba(255,255,255,0.03) !important; color: white !important;
+            border: none; box-shadow: none !important; font-weight: 600; font-family: 'Montserrat', sans-serif;
+        }
+        .accordion-button:not(.collapsed) { background-color: rgba(190, 15, 101, 0.15) !important; color: var(--gold-healing) !important; }
+        .accordion-item {
+            background-color: transparent; border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 15px; border-radius: 10px !important; overflow: hidden;
+        }
+        .accordion-body { color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.2); font-weight: 300; }
+
+        /* --- 9. CTA --- */
+        .cta-zen {
+            background: linear-gradient(135deg, rgba(46, 0, 87, 0.4) 0%, rgba(20, 0, 40, 0.6) 100%);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 30px; padding: 70px 20px;
+            position: relative; overflow: hidden; backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .btn-heal {
+            background: transparent; color: white; border: 1px solid var(--gold-healing);
+            padding: 15px 45px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); transition: 0.4s; text-decoration: none; display: inline-block;
+        }
+        .btn-heal:hover { background: var(--gold-healing); color: #000; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); transform: translateY(-3px); }
+
+        /* --- 10. FOOTER --- */
+        footer { background: #0a001a; border-top: 1px solid rgba(255,255,255,0.05); }
+        .social-btn-branded {
+            width: 50px; height: 50px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.3rem; margin: 0 10px; transition: 0.3s;
+            text-decoration: none; box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .fb-brand:hover { background: #1877F2; border: 1px solid #1877F2; box-shadow: 0 0 20px #1877F2; transform: translateY(-5px); }
+        .ig-brand:hover { background: linear-gradient(45deg, #405de6, #fd1d1d); border: 1px solid #c13584; box-shadow: 0 0 20px #e1306c; transform: translateY(-5px); }
+        .wa-brand:hover { background: #25D366; border: 1px solid #25D366; box-shadow: 0 0 20px #25D366; transform: translateY(-5px); }
+
+        /* --- RESPONSIVE FIXES --- */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(26, 11, 46, 0.98); backdrop-filter: blur(20px);
+                border-radius: 20px; padding: 20px; margin-top: 15px;
+                border: 1px solid rgba(212, 175, 55, 0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            }
+            .nav-link { margin: 10px 0; text-align: center; font-size: 0.9rem; }
+            .psycho-hero { min-height: 500px; height: auto; padding: 100px 0; }
+            .serenity-card, .symptom-item { margin-bottom: 20px; }
+            .single-art-image { min-height: 300px; margin-top: 40px; position: static; }
+            .cta-zen { padding: 40px 20px; }
+        }

@@ -1,0 +1,211 @@
+/* style1.css */
+:root {
+    --bg-dark: #0f1016;
+    --primary-blue: #1e213a;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(20, 20, 30, 0.5);
+    --text-light: #f1f1f1;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+.title-font {
+    font-family: 'Playfair Display', serif;
+}
+
+.text-gold { color: var(--gold) !important; }
+
+/* --- Fondo Animado (Orbs) --- */
+.background-orbs {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 10% 20%, #161825 0%, #0a0a0e 90%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: floatOrb 10s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+    width: 400px; height: 400px;
+    background: #2b3055;
+    top: -100px; right: -50px;
+}
+
+.orb-2 {
+    width: 300px; height: 300px;
+    background: #3d3518; /* Tono dorado oscuro */
+    bottom: 0; left: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 50px); }
+}
+
+/* --- 1. BARRA LATERAL CRISTAL (iOS 26 Style) --- */
+.sidebar-glass {
+    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
+    width: 16.66667%; /* Col-lg-2 de bootstrap */
+    z-index: 100;
+    
+    /* Efecto Cristal Avanzado */
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-right: 1px solid var(--glass-border);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* Enlaces de navegación */
+.glass-nav .nav-link {
+    color: rgba(255,255,255,0.6);
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+}
+
+.glass-nav .nav-link i { width: 20px; text-align: center; }
+
+/* Hover & Active con Glow */
+.glass-nav .nav-link:hover,
+.glass-nav .nav-link.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transform: translateX(5px);
+}
+
+.glass-nav .nav-link.active {
+    border-left: 3px solid var(--gold);
+}
+
+/* --- 2. CONTENIDO PRINCIPAL --- */
+.main-content {
+    margin-left: auto; /* Empuja el contenido a la derecha de la sidebar fija */
+    min-height: 100vh;
+    padding-top: 2rem;
+}
+
+/* Badge superior */
+.badge-glass {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #ebd386;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+}
+
+/* Botones */
+.btn-gold {
+    background: var(--gold);
+    border: none;
+    color: #1a1a2e;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.glow-effect {
+    box-shadow: 0 0 20px var(--gold-glow);
+    animation: pulseGold 3s infinite;
+}
+
+.btn-gold:hover {
+    background: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+}
+
+.btn-glass {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: white;
+    color: white;
+}
+
+@keyframes pulseGold {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* --- IMAGEN CON EFECTO 3D --- */
+.image-wrapper {
+    position: relative;
+    padding: 20px;
+    transition: transform 0.5s ease;
+}
+
+.main-photo {
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    filter: brightness(0.95) contrast(1.1);
+    transition: all 0.5s ease;
+}
+
+/* Marco Dorado Flotante */
+.gold-frame {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    z-index: 1;
+    transform: translate(15px, 15px); /* Desfasado para efecto estético */
+    transition: transform 0.5s ease;
+    pointer-events: none;
+}
+
+.image-wrapper:hover .gold-frame {
+    transform: translate(25px, 25px);
+}
+
+.image-wrapper:hover .main-photo {
+    transform: scale(1.02);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .sidebar-glass { display: none; }
+    .main-content { margin-left: 0; padding: 20px; }
+    .image-wrapper { margin-top: 40px; }
+    .gold-frame { display: none; } /* Simplificar en móvil */
+}

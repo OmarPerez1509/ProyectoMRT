@@ -1,0 +1,170 @@
+/* StyleRF_Galeria.css - Premium, Responsive & con Fondo */
+
+:root {
+    --deep-dark: #0f0518;
+    --accent-pink: #ff99c8;
+    --gold: #d4af37;
+    --card-bg: #1a0b2e;
+}
+
+body {
+    background-color: var(--deep-dark);
+    /* Fondo sutil para toda la página para quitar lo "vacío" */
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    background-attachment: fixed;
+    background-size: auto;
+    font-family: 'Montserrat', sans-serif;
+    color: #f8f9fa;
+    overflow-x: hidden;
+}
+
+.brand-font { font-family: 'Cinzel', serif; }
+.text-brand-light { color: #fdfdfd; letter-spacing: 1px; font-weight: 600; font-size: 1.1rem; }
+.text-warning { color: var(--gold) !important; }
+
+/* Preloader */
+#preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--deep-dark); z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 0.5s ease;
+}
+.pulse-icon { font-size: 3rem; color: var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
+
+/* --- Navbar Cápsula (MANTENIDA EXACTAMENTE IGUAL) --- */
+.nav-capsule {
+    background: rgba(15, 5, 24, 0.85); /* Fondo oscuro translúcido */
+    backdrop-filter: blur(15px); /* Efecto de desenfoque */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 0.5rem 2rem;
+    width: 95%;
+    margin: 1rem auto;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.nav-link { color: rgba(255,255,255,0.7) !important; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin: 0 10px; transition: 0.3s; }
+.nav-link:hover, .nav-link.active { color: var(--accent-pink) !important; text-shadow: 0 0 10px rgba(255,153,200,0.4); }
+
+/* --- Hero Compacto con NUEVO FONDO --- */
+.gallery-hero-compact {
+    padding: 10rem 0 6rem;
+    /* Imagen de fondo elegante y abstracta */
+    background: url('https://images.unsplash.com/photo-1516575334481-f85287c2c82d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+    position: relative;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+.hero-overlay-dark {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    /* Degradado más fuerte para asegurar que el texto se lea bien */
+    background: linear-gradient(to bottom, rgba(15,5,24,0.9) 0%, rgba(15,5,24,0.7) 50%, var(--deep-dark) 100%);
+}
+.zen-badge {
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 8px 20px; border-radius: 25px; font-size: 0.8rem; letter-spacing: 3px;
+    background: rgba(0,0,0,0.2);
+}
+
+/* --- FILTROS DE LUJO --- */
+.filter-container {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 35px;
+    backdrop-filter: blur(10px);
+}
+.filter-btn {
+    background: transparent; border: none;
+    color: rgba(255,255,255,0.6);
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cinzel', serif; letter-spacing: 1px;
+}
+.filter-btn:hover, .filter-btn.active {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    font-weight: 600;
+}
+
+/* --- MASONRY GRID --- */
+.masonry-grid { column-count: 3; column-gap: 25px; padding: 20px 0; }
+.masonry-item { break-inside: avoid; margin-bottom: 25px; }
+@media (max-width: 992px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 576px) { .masonry-grid { column-count: 1; } }
+
+/* Cards Premium */
+.gallery-card-premium {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.gallery-card-premium img { width: 100%; height: auto; display: block; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.gallery-card-premium:hover img { transform: scale(1.08); }
+
+/* Overlay Elegante */
+.premium-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(46, 0, 87, 0.2));
+    opacity: 0; transition: opacity 0.4s ease;
+    display: flex; align-items: flex-end; padding: 25px;
+}
+.gallery-card-premium:hover .premium-overlay { opacity: 1; }
+
+.overlay-text { transform: translateY(30px); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 100%; }
+.gallery-card-premium:hover .overlay-text { transform: translateY(0); }
+
+.cat-label { color: var(--gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 8px; }
+.overlay-text h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; margin-bottom: 5px; color: #fff; }
+.overlay-text p { font-size: 0.9rem; color: #ddd; margin-bottom: 0; }
+.expand-icon { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: var(--gold); opacity: 0; transition: 0.5s; transform: rotate(-45deg); }
+.gallery-card-premium:hover .expand-icon { opacity: 1; transform: rotate(0); }
+
+/* --- LIGHTBOX (Modal) --- */
+.lightbox-modal {
+    display: none; position: fixed; z-index: 10000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.98);
+    backdrop-filter: blur(10px);
+    justify-content: center; align-items: center; flex-direction: column;
+    padding: 20px;
+}
+.lightbox-content { max-width: 95%; max-height: 85%; text-align: center; animation: zoomOpen 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.lightbox-content img {
+    max-width: 100%; max-height: 75vh;
+    border: 3px solid var(--gold); border-radius: 8px;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+.lightbox-caption { margin-top: 25px; color: #fff; }
+.lightbox-caption h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 10px; }
+.lightbox-caption p { font-size: 1.1rem; color: #ccc; max-width: 800px; margin: 0 auto; }
+.close-btn { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 50px; cursor: pointer; transition: 0.3s; z-index: 10001; }
+.close-btn:hover { color: var(--gold); transform: rotate(90deg); }
+@keyframes zoomOpen { from {transform:scale(0.9); opacity:0} to {transform:scale(1); opacity:1} }
+
+/* Footer */
+.social-btn-branded {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: white; border: 1px solid rgba(255,255,255,0.2); transition: 0.3s; text-decoration: none;
+}
+.social-btn-branded:hover { background: var(--gold); color: #000; border-color: var(--gold); transform: translateY(-3px); }
+
+/* Responsive Nav */
+@media(max-width: 991px) {
+    .nav-capsule { flex-direction: column; width: 100%; border-radius: 0; background: var(--deep-dark); padding: 1rem; }
+    .navbar-collapse { width: 100%; text-align: center; margin-top: 1rem; }
+    .nav-link { margin: 0.5rem 0; }
+    .gallery-hero-compact h1 { font-size: 3rem; }
+}

@@ -1,0 +1,131 @@
+/* --- VARIABLES: ROSE GOLD & DARK LUXURY (Ajuste Final) --- */
+:root {
+    --bg-dark: #0f0a0c; 
+    --rose-gold: #e6c2bf; /* Color base más claro y metálico */
+    --rose-primary: #d48c96; 
+    --rose-deep: #a65e6a;
+    --gold-accent: #d4af37;
+    --text-white: #ffffff;
+    --text-muted: #8e8e9b;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Manrope', sans-serif;
+    color: var(--text-white);
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* --- FONDO Y AURA MÍSTICA --- */
+.fixed-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10;
+    background: radial-gradient(circle at 50% 50%, #1f1013 0%, #050203 100%);
+}
+.background-noise {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.rose-mist {
+    position: absolute; width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(212, 140, 150, 0.1) 0%, transparent 60%);
+    filter: blur(70px); /* Ligeramente menos blur */
+    animation: mistPulse 10s infinite alternate;
+}
+.top-right { top: -20%; right: -10%; }
+.bottom-left { bottom: -20%; left: -10%; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 60%); }
+
+@keyframes mistPulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.1); opacity: 0.8; } }
+
+/* --- SIDEBAR CRISTAL Y SOBRESALIENTE (Mejora de Flotación) --- */
+.sidebar-clean {
+    height: 100vh; position: fixed; top: 0; left: 0; z-index: 100;
+    background: rgba(20, 10, 12, 0.2); 
+    backdrop-filter: blur(18px); /* Ajuste del blur */
+    border-right: 1px solid rgba(255, 255, 255, 0.1); 
+    box-shadow: 4px 0 25px rgba(0,0,0,0.7); /* Mayor profundidad */
+}
+
+.brand-text { font-family: 'Playfair Display', serif; letter-spacing: 1px; }
+
+/* Gradiente Rose Gold para íconos */
+.text-rose-gradient {
+    background: linear-gradient(45deg, var(--rose-gold), var(--rose-primary));
+}
+
+.clean-nav .nav-link { 
+    color: rgba(255,255,255,0.7); 
+    padding: 15px 0; 
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.5, 1);
+    display: flex; gap: 10px; font-weight: 300;
+}
+.clean-nav .nav-link span { color: var(--rose-deep); font-family: 'Playfair Display', serif; font-weight: 700; }
+
+.clean-nav .nav-link:hover, .clean-nav .nav-link.active { 
+    color: white; 
+    padding-left: 15px; 
+    background: rgba(255, 255, 255, 0.05); 
+    transform: translateY(-2px); 
+    box-shadow: 0 0 15px rgba(212, 140, 150, 0.2);
+}
+
+/* --- TEXTO PRINCIPAL (AJUSTE DE GRADIENTE METÁLICO) --- */
+.main-content { margin-left: 16.66667%; min-height: 100vh; display: flex; align-items: center; }
+
+.main-title {
+    font-family: 'Playfair Display', serif; font-weight: 900; 
+    font-size: clamp(3.5rem, 5.5vw, 5rem); line-height: 1.1;
+}
+
+/* Gradiente Metálico Rose Gold (Más nítido y brillante) */
+.text-rose-gradient-anim {
+    background: linear-gradient(90deg, #FFFFFF 0%, #FAD0C4 20%, var(--rose-primary) 50%, #C89994 80%, #FFFFFF 100%);
+    background-size: 300%;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.4), 0 5px 20px rgba(0,0,0,0.8);
+    animation: textShine 6s linear infinite;
+}
+@keyframes textShine { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+.tagline-text { color: rgba(255,255,255,0.75); }
+
+/* --- CARDS DE CRISTAL --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px; border-radius: 20px;
+    transition: 0.4s cubic-bezier(0.2, 0.7, 0.5, 1);
+}
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--rose-primary);
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 15px rgba(212, 140, 150, 0.3);
+}
+.card-icon-wrapper {
+    background: linear-gradient(135deg, var(--rose-gold), var(--rose-deep));
+    box-shadow: 0 10px 20px rgba(183, 110, 121, 0.3);
+}
+.glass-card h4 { font-family: 'Playfair Display', serif; color: var(--rose-gold); }
+
+/* --- MISIÓN Y VISIÓN (Ajuste de estilos) --- */
+.mission-box {
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(8px); border-radius: 15px; padding: 35px;
+    border: 1px solid rgba(212, 140, 150, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+}
+.mission-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--rose-primary);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 15px rgba(212, 140, 150, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .sidebar-clean { display: none; }
+    .main-content { margin-left: 0; padding-top: 100px; text-align: center; }
+}

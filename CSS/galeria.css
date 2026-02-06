@@ -1,0 +1,261 @@
+        /* =========================================
+           1. VARIABLES Y RESET
+           ========================================= */
+        :root {
+            --bg-dark: #050505;
+            --bg-sidebar: #020202;
+            --gold-main: #bf953f;
+            --gold-gradient: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --gold-text-solid: #d4af37;
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 90%);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. BARRA LATERAL (NAVBAR)
+           ========================================= */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--bg-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 50px 0;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand-block { padding: 0 40px; margin-bottom: 50px; }
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .nav-menu { display: flex; flex-direction: column; width: 100%; }
+        .nav-link {
+            display: flex; align-items: center; padding: 18px 40px;
+            color: #888; text-decoration: none;
+            font-size: 0.85rem; transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .nav-num {
+            font-family: 'Playfair Display', serif; font-weight: 700;
+            margin-right: 15px; opacity: 0.4; min-width: 20px;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+            border-left-color: var(--gold-text-solid);
+            color: #fff; padding-left: 50px;
+        }
+        .nav-link:hover .nav-num, .nav-link.active .nav-num {
+            color: var(--gold-text-solid); opacity: 1;
+        }
+
+        /* =========================================
+           3. CONTENIDO PRINCIPAL
+           ========================================= */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 60px 0; /* Padding lateral en 0 para que el carrusel toque los bordes */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: #aaa;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           4. CARRUSEL INFINITO (MARQUEE)
+           ========================================= */
+        .marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Espacio entre filas */
+            padding-bottom: 50px;
+        }
+
+        .marquee-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            /* Máscara para desvanecer bordes izquierdo y derecho */
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 30px; /* Espacio entre fotos */
+            width: max-content;
+            /* La animación se define inline o por clase */
+        }
+
+        /* Las Fotos */
+        .gallery-item {
+            position: relative;
+            width: 350px;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(30%); /* Un toque elegante desaturado */
+        }
+
+        .gallery-item:hover {
+            border-color: var(--gold-text-solid);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        /* Animaciones del Marquee */
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Mueve la mitad del track (el set original) */
+        }
+
+        @keyframes scrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .scroll-left {
+            animation: scrollLeft 40s linear infinite;
+        }
+
+        .scroll-right {
+            animation: scrollRight 45s linear infinite; /* Velocidad diferente para dinamismo */
+        }
+
+        /* Pausar al pasar el mouse */
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* =========================================
+           5. LIGHTBOX (VISOR DE IMAGEN)
+           ========================================= */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none; /* Oculto por defecto */
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            border: 2px solid var(--gold-text-solid);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+        .lightbox.active .lightbox-img { transform: scale(1); }
+
+        .close-btn {
+            position: absolute;
+            top: 30px; right: 40px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-btn:hover { color: var(--gold-text-solid); }
+
+        /* Botón Home */
+        .home-btn {
+            position: absolute;
+            top: 40px; right: 60px;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-text-solid);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold-text-solid); text-decoration: none;
+            transition: 0.3s; z-index: 50;
+        }
+        .home-btn:hover { background: var(--gold-text-solid); color: #000; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; overflow-y: auto; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 15px 30px; border-right: none; }
+            .nav-menu { display: none; } .brand-block { margin: 0; padding: 0; }
+            .brand-logo { border: none; padding: 0; font-size: 1.1rem; }
+            .main-content { margin-left: 0; width: 100%; padding: 40px 0; }
+            .section-title { font-size: 2.2rem; }
+            .gallery-item { width: 280px; height: 200px; }
+            .home-btn { top: 15px; right: 20px; width: 40px; height: 40px; }
+        }

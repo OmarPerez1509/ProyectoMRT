@@ -1,0 +1,200 @@
+
+        /* --- 1. CONFIGURACIÓN GENERAL (AURA PREMIUM) --- */
+        :root {
+            --bg-deep: #0f0518;
+            --gold-luxury: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%);
+            --pink-aura: #ff007f;
+            --ios-blur: blur(25px);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            color: white;
+            overflow-x: hidden;
+            margin: 0;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .brand-font { font-family: 'Cinzel', serif; font-weight: 700; }
+
+        /* --- 2. PRELOADER --- */
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-deep); z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 1s; }
+        .loader-logo { font-size: 5rem; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s infinite; filter: drop-shadow(0 0 15px rgba(212,175,55,0.4)); }
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+
+        /* --- 3. NAVBAR (LIMPIA Y UNIFICADA) --- */
+        .navbar { padding: 1rem 0; transition: all 0.5s ease; position: fixed; width: 100%; z-index: 1000; }
+        
+        .nav-capsule {
+            background: rgba(46, 0, 87, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            max-width: 1200px; width: 96%; margin: 0 auto;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .navbar.scrolled .nav-capsule {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .navbar-brand span { font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; }
+        .text-brand-light { color: white; }
+
+        .nav-link {
+            color: white !important; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; 
+            letter-spacing: 0.5px; margin: 0 10px; position: relative; transition: 0.3s; white-space: nowrap;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 2px;
+            background: var(--gold-luxury); transition: 0.4s ease; transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link.active { color: var(--gold-luxury) !important; text-shadow: 0 0 10px var(--gold-luxury); }
+
+        /* --- 4. HERO SECTION (TEXTO RESPONSIVO) --- */
+        .home-hero {
+            position: relative; height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at center, rgba(46, 0, 87, 0.6) 0%, rgba(10, 4, 17, 0.95) 80%);
+            z-index: 1;
+        }
+        
+        .hero-content { position: relative; z-index: 3; text-align: center; padding: 0 20px; max-width: 900px; margin: 0 auto; }
+        
+        /* Tipografía Fluida: Se adapta matemáticamente */
+        .display-hero {
+            font-size: clamp(2.5rem, 6vw, 5.5rem); /* Mínimo 2.5rem, Ideal 6vw, Máximo 5.5rem */
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #fff, #e0c3fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,255,255,0.3); margin-bottom: 20px;
+        }
+        .highlight-gold {
+            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-style: italic; filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6)); display: block;
+        }
+
+        .hero-lead {
+            font-weight: 300; font-size: clamp(1rem, 2vw, 1.4rem); line-height: 1.6;
+            color: rgba(255,255,255,0.9); margin-bottom: 40px;
+        }
+
+        .btn-hero {
+            background: var(--gold-gradient); color: #0a0411; padding: 15px 40px; border-radius: 50px; 
+            font-weight: 800; text-transform: uppercase; text-decoration: none; display: inline-block; 
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); transition: 0.3s; margin: 10px; font-size: 0.9rem; letter-spacing: 1px;
+        }
+        .btn-hero:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(212, 175, 55, 0.8); color: black; }
+        .btn-outline { 
+            background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; 
+            padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; 
+            text-transform: uppercase; transition: 0.3s; margin: 10px; font-size: 0.9rem; letter-spacing: 1px;
+        }
+        .btn-outline:hover { background: white; color: black; box-shadow: 0 0 20px white; }
+
+        /* --- 5. PILARES (TARJETAS RESPONSIVAS) --- */
+        .services-section { padding: 80px 0; background: #0f0518; }
+        .pillar-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px; padding: 40px 25px;
+            transition: all 0.4s ease; height: 100%; position: relative;
+            /* Clip path sutil para que no rompa en móviles */
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+        }
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(160deg, rgba(46,0,87,0.4) 0%, rgba(0,0,0,0) 100%);
+            border-color: var(--gold-luxury);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .pillar-icon { font-size: 3.5rem; margin-bottom: 25px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(212,175,55,0.3)); }
+
+        /* --- 6. LEADER CARD (DISEÑO EDITORIAL) --- */
+        .leader-section { padding: 100px 0; background: var(--bg-deep); position: relative; }
+        
+        .leader-card-luxury {
+            background: linear-gradient(145deg, rgba(20,20,20,0.95), rgba(40,10,60,0.9));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px; overflow: hidden; position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        
+        .leader-img-frame { 
+            position: relative; height: 100%; 
+            min-height: 550px; /* Altura en PC */
+        }
+        .leader-img { width: 100%; height: 100%; object-fit: cover; border-right: 2px solid var(--gold-luxury); }
+        
+        .leader-content-box {
+            padding: 60px;
+            display: flex; flex-direction: column; justify-content: center; height: 100%;
+            background: radial-gradient(circle at right, rgba(46,0,87,0.3), transparent);
+        }
+        
+        .leader-title { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 20px; line-height: 1.1; }
+
+        /* Ajustes específicos para Móvil en Sección Líder */
+        @media (max-width: 991px) {
+            .leader-img-frame { min-height: 350px; height: 350px; } /* Altura controlada en móvil */
+            .leader-img { border-right: none; border-bottom: 2px solid var(--gold-luxury); }
+            .leader-content-box { padding: 40px 25px; text-align: center; }
+            .leader-quote { text-align: left; font-size: 1rem; }
+        }
+
+        /* --- 7. NO ESTÁS SOLA (ANIMACIÓN FLUIDA) --- */
+        .cta-wow-section {
+            padding: 100px 0; position: relative; overflow: hidden;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000 100%);
+        }
+        .blob {
+            position: absolute; width: 300px; height: 300px; border-radius: 50%;
+            filter: blur(80px); opacity: 0.3; z-index: 0;
+            animation: moveBlob 15s infinite alternate;
+        }
+        .blob-1 { background: var(--pink-aura); top: -50px; left: -50px; }
+        .blob-2 { background: var(--gold-luxury); bottom: -50px; right: -50px; animation-duration: 20s; }
+        @keyframes moveBlob { 0% { transform: translate(0,0); } 100% { transform: translate(30px, 30px); } }
+
+        .cta-card-wow {
+            position: relative; z-index: 2;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.2);
+            border-radius: 40px; padding: 60px 30px; text-align: center;
+            max-width: 800px; margin: 0 auto;
+        }
+        
+        .btn-glow {
+            background: linear-gradient(45deg, #ff007f, #7b2cbf);
+            color: white; padding: 18px 50px; border-radius: 50px;
+            font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+            border: none; text-decoration: none; display: inline-block;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.5); transition: 0.3s;
+        }
+        .btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(255, 0, 127, 0.8); color: white; }
+
+        /* --- FOOTER UNIFICADO --- */
+        footer { background: #0a001a; border-top: 1px solid rgba(255,255,255,0.05); }
+        .social-btn-branded {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.3rem; margin: 0 10px; transition: 0.3s;
+            text-decoration: none; box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .fb-brand:hover { background: #1877F2; border: 1px solid #1877F2; }
+        .ig-brand:hover { background: linear-gradient(45deg, #405de6, #fd1d1d); border: 1px solid #c13584; }
+        .wa-brand:hover { background: #25D366; border: 1px solid #25D366; }

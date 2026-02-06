@@ -1,0 +1,304 @@
+        /* --- ESTILOS MAESTROS --- */
+        :root {
+            --void-black: #050505;
+            --deep-dark: #0a0a0a;
+            --champagne-gold: #d4af37;
+            --bright-gold: #ffcf40; /* Dorado más brillante para texto pequeño */
+            --text-white: #ffffff;
+            --text-bright: #f0f0f0;
+        }
+
+        /* Reset & Base */
+        * { cursor: default; }
+        
+        body {
+            background-color: var(--void-black);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+        .text-gold { color: var(--champagne-gold) !important; }
+        .letter-spacing-2 { letter-spacing: 2px; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95) !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #fff !important;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .home-icon-btn {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 50%; color: #fff; font-size: 1rem;
+            transition: 0.4s;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .home-icon-btn:hover {
+            background: var(--champagne-gold); border-color: var(--champagne-gold); color: #000; transform: scale(1.1);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active { color: #fff !important; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        .nav-link.active { color: var(--champagne-gold) !important; }
+
+        .btn-nav-contact {
+            border: 1px solid var(--champagne-gold);
+            padding: 8px 25px;
+            color: var(--champagne-gold);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-block;
+        }
+        .btn-nav-contact:hover {
+            background: var(--champagne-gold); color: var(--void-black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh; /* Altura ajustada para no ser excesiva en desktop */
+            min-height: 500px;
+            position: relative;
+            display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1485628390555-1a7bd50405c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            opacity: 0.4;
+            transform: scale(1.1);
+            filter: grayscale(100%) contrast(1.1);
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.4) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2; padding-left: 5%;
+            border-left: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 5rem); /* Tipografía fluida */
+            line-height: 1; margin-bottom: 1.5rem; font-weight: 400;
+        }
+        .text-glow { text-shadow: 0 0 30px rgba(212, 175, 55, 0.3); }
+
+        /* --- MASONRY GALLERY GRID --- */
+        .gallery-container {
+            padding: 5rem 4%; /* Padding lateral generoso */
+            background: #050505;
+        }
+
+        .gallery-grid {
+            display: grid;
+            /* Grid dinámico inteligente */
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-auto-rows: 350px;
+            grid-gap: 25px; /* Espacio entre fotos */
+            grid-auto-flow: dense;
+        }
+
+        /* Modificadores de Tamaño para Desktop */
+        @media (min-width: 992px) {
+            .g-wide { grid-column: span 2; }
+            .g-tall { grid-row: span 2; }
+        }
+
+        /* Ítem Individual */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover { border-color: var(--champagne-gold); }
+
+        /* Imagen */
+        .gallery-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: grayscale(20%) contrast(1.05); /* Menos grayscale para que se vean vivas */
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+            filter: grayscale(0%) contrast(1.1);
+        }
+
+        /* Overlay (Información) - LEGIBILIDAD MEJORADA */
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            /* Gradiente más oscuro abajo para que el texto resalte */
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 40%, transparent 100%);
+            opacity: 0;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 2rem;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-info {
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-info { transform: translateY(0); }
+
+        /* Textos de la Galería (BRILLANTES) */
+        .g-title {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bright-gold); /* Dorado brillante */
+            font-size: 1.8rem; line-height: 1.1; margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Sombra para contraste */
+        }
+        .g-desc {
+            color: #ffffff; /* Blanco puro */
+            font-size: 1rem; 
+            font-family: 'Montserrat', sans-serif; 
+            opacity: 1; /* Sin transparencia */
+            font-weight: 400;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Sombra para contraste */
+        }
+
+        /* --- LIGHTBOX (MODAL) --- */
+        #lightboxModal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 2, 2, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 1rem;
+        }
+        #lightboxModal.active { opacity: 1; pointer-events: all; }
+
+        .lightbox-wrapper {
+            width: 100%; max-width: 1200px;
+            max-height: 90vh;
+            position: relative; text-align: center;
+        }
+        
+        #lightboxImage {
+            max-width: 100%; max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption { 
+            margin-top: 1.5rem; 
+            text-align: center; 
+            max-width: 800px; 
+            margin-left: auto; margin-right: auto; 
+        }
+        #captionTitle { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--champagne-gold); margin-bottom: 0.5rem; }
+        #captionDesc { color: #fff; font-size: 1rem; }
+
+        #closeLightbox {
+            position: absolute; top: -40px; right: 0;
+            color: #fff; font-size: 2rem; cursor: pointer;
+            background: none; border: none; transition: 0.3s;
+            z-index: 10001;
+        }
+        #closeLightbox:hover { color: var(--champagne-gold); transform: rotate(90deg); }
+
+        /* --- MEDIA QUERIES (RESPONSIVIDAD MÓVIL) --- */
+        @media (max-width: 768px) {
+            .hero-content {
+                border-left: none;
+                padding-left: 0;
+                text-align: center;
+                padding: 0 20px;
+            }
+            .hero-title { font-size: 3rem; }
+            
+            .gallery-container { padding: 3rem 1rem; }
+            
+            /* En móvil, desactivamos el Masonry complejo para una pila limpia */
+            .gallery-grid {
+                grid-template-columns: 1fr; /* Una sola columna */
+                grid-auto-rows: 300px; /* Altura fija cómoda */
+                grid-gap: 20px;
+            }
+            .g-wide, .g-tall { grid-column: auto; grid-row: auto; } /* Reseteamos spans */
+
+            /* Ajustes Lightbox Móvil */
+            #closeLightbox { top: 10px; right: 10px; }
+            .lightbox-caption { text-align: center; }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020202;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+        .social-link {
+            color: rgba(255,255,255,0.6);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 50px; height: 50px;
+            display: inline-flex; justify-content: center; align-items: center;
+            border-radius: 50%; margin: 0 8px;
+            text-decoration: none;
+        }
+        .social-link:hover {
+            color: var(--void-black); background: var(--champagne-gold);
+            border-color: var(--champagne-gold); transform: translateY(-5px);
+        }
+
+        /* --- ANIMACIONES GSAP --- */
+        .reveal { opacity: 0; transform: translateY(40px); }
+        .gold-line { width: 50px; height: 2px; background: var(--champagne-gold); margin: 0 auto 30px; }
+        
+        /* Botón Luxury */
+        .btn-luxury {
+            display: inline-block; padding: 15px 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
+            position: relative; overflow: hidden; transition: all 0.4s ease;
+        }
+        .btn-luxury::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%;
+            background: var(--champagne-gold); z-index: -1;
+            transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .btn-luxury:hover { color: var(--void-black); border-color: var(--champagne-gold); }
+        .btn-luxury:hover::before { width: 100%; }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9000; opacity: 0.03;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }

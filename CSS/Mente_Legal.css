@@ -1,0 +1,212 @@
+        /* --- ESTILOS MAESTROS (Titan Edition) --- */
+        :root {
+            --void-black: #050505;
+            --deep-dark: #0a0a0a;
+            --card-bg: #111111;
+            --champagne-gold: #d4af37;
+            --antique-gold: #aa8825;
+            --text-white: #fcfbf9;
+            --text-grey: #a0a0a0;
+            --defense-red: #2b0a10; /* Toque sutil para legal */
+        }
+
+        /* Reset & Base */
+        * { cursor: default; }
+        
+        body {
+            background-color: var(--void-black);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+        .text-gold { color: var(--champagne-gold) !important; }
+        .letter-spacing-2 { letter-spacing: 2px; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95) !important;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #fff !important;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        /* Botón Home Icono */
+        .home-icon-btn {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 50%; color: #fff; font-size: 1rem;
+            transition: 0.4s;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .home-icon-btn:hover {
+            background: var(--champagne-gold); border-color: var(--champagne-gold); color: #000; transform: scale(1.1);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.7) !important;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active { color: #fff !important; }
+        .nav-link.active { color: var(--champagne-gold) !important; }
+
+        .btn-nav-contact {
+            border: 1px solid var(--champagne-gold);
+            padding: 8px 25px;
+            color: var(--champagne-gold);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-block;
+        }
+        .btn-nav-contact:hover {
+            background: var(--champagne-gold); color: var(--void-black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh;
+            position: relative;
+            display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* Imagen Legal / Columnas */
+            background: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            opacity: 0.3;
+            transform: scale(1.1);
+            filter: contrast(1.1);
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.6) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2; padding-left: 5%;
+            border-left: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 6rem);
+            line-height: 1; margin-bottom: 1.5rem; font-weight: 400;
+        }
+        .text-glow { text-shadow: 0 0 30px rgba(212, 175, 55, 0.3); }
+
+        /* --- CARDS DE SERVICIO --- */
+        .detail-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 3rem 2.5rem;
+            height: 100%;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .detail-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--champagne-gold), transparent);
+            transform: translateX(-100%); transition: 0.6s;
+        }
+        .detail-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: #111;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .detail-card:hover::before { transform: translateX(100%); }
+
+        .icon-box {
+            width: 60px; height: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; margin-bottom: 2rem;
+            color: var(--champagne-gold); font-size: 1.4rem;
+            transition: 0.4s;
+        }
+        .detail-card:hover .icon-box {
+            background: var(--champagne-gold); color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- METODOLOGÍA (DEFENSA) --- */
+        .defense-step {
+            display: flex; align-items: flex-start; margin-bottom: 2rem;
+            padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .defense-step:last-child { border-bottom: none; }
+        
+        .defense-icon {
+            min-width: 50px; height: 50px;
+            border: 1px solid var(--champagne-gold); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--champagne-gold); font-size: 1rem; margin-right: 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020202;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+        .social-link {
+            color: rgba(255,255,255,0.6);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 50px; height: 50px;
+            display: inline-flex; justify-content: center; align-items: center;
+            border-radius: 50%; margin: 0 8px;
+            text-decoration: none;
+        }
+        .social-link:hover {
+            color: var(--void-black); background: var(--champagne-gold);
+            border-color: var(--champagne-gold); transform: translateY(-5px);
+        }
+
+        /* --- ANIMACIONES GSAP CLASES --- */
+        .reveal { opacity: 0; transform: translateY(40px); }
+        .gold-line { width: 50px; height: 2px; background: var(--champagne-gold); margin: 0 auto 30px; }
+        
+        /* Botón Luxury */
+        .btn-luxury {
+            display: inline-block; padding: 15px 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
+            position: relative; overflow: hidden; transition: all 0.4s ease;
+        }
+        .btn-luxury::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%;
+            background: var(--champagne-gold); z-index: -1;
+            transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .btn-luxury:hover { color: var(--void-black); border-color: var(--champagne-gold); }
+        .btn-luxury:hover::before { width: 100%; }
+        
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9000; opacity: 0.03;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
